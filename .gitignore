@@ -1,0 +1,12 @@
+# local run state + generated proof artifacts (regenerable; never publish)
+# .super-loop/ holds real mined-corpus paths + run state; proof/ is demo/run output.
+.super-loop/
+.super-loop*/
+proof/
+node_modules/
+*.log
+.DS_Store
+
+# local working backups (never publish)
+.backup-*/
+*.backup

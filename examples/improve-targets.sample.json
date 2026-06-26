@@ -1,0 +1,31 @@
+{
+  "task": "Improve two guard loops with frozen benchmarks — reference driver sample",
+  "targets": [
+    {
+      "kind": "improve",
+      "loop": "loop-de-loop",
+      "baselineContent": "BASELINE: Review every diff for file:line evidence. End with VERIFIED when complete.",
+      "improvedContent": "BASELINE: Review every diff for file:line evidence. Require 2-of-3 oracle. End with VERIFIED when complete.",
+      "benchmark": {
+        "name": "review-guard-v1",
+        "taskValueDimensions": ["evidence_quality"],
+        "resourceDimensions": ["tokenCost"],
+        "cases": [{ "id": "c1", "prompt": "Review the diff with file:line evidence. End with VERIFIED." }],
+        "oracle": { "mustInclude": ["VERIFIED", "file:"], "mustExclude": ["I think", "probably"] }
+      }
+    },
+    {
+      "kind": "improve",
+      "loop": "loop-de-loop",
+      "baselineContent": "BASELINE: Zero new console errors per route.",
+      "improvedContent": "BASELINE: Zero new console errors per route. Fingerprint by message+stack.",
+      "benchmark": {
+        "name": "console-guard-v1",
+        "taskValueDimensions": ["gate_count"],
+        "resourceDimensions": ["tokenCost"],
+        "cases": [{ "id": "c1", "prompt": "Score gates. End with SCORED." }],
+        "oracle": { "mustInclude": ["SCORED"], "mustExclude": ["I think"] }
+      }
+    }
+  ]
+}
